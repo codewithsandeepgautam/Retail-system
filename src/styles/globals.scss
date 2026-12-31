@@ -1,0 +1,100 @@
+@use "./tokens" as *;
+
+:root {
+  --bg-workspace: #{$color-bg-workspace};
+  --bg-surface: #{$color-surface};
+  --bg-subtle: #{$color-surface-subtle};
+  --border-color: #{$color-border};
+  --border-strong: #{$color-border-strong};
+  --text-ink: #{$color-ink};
+  --text-secondary: #{$color-ink-secondary};
+  --text-muted: #{$color-ink-muted};
+  --accent: #{$color-accent};
+  --accent-hover: #{$color-accent-hover};
+  --accent-soft: #{$color-accent-soft};
+  --success: #{$color-success};
+  --success-bg: #{$color-success-bg};
+  --warning: #{$color-warning};
+  --warning-bg: #{$color-warning-bg};
+  --danger: #{$color-danger};
+  --danger-bg: #{$color-danger-bg};
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-workspace);
+    color: var(--text-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.stockora-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+}
+
+.stockora-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stockora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  thead th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background-color: #fafbfc;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.625rem 0.875rem;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 0.6875rem 0.875rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    color: var(--text-ink);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background-color: #fafbfd;
+  }
+}
+
+/* AUREN public editorial brand styles — intentionally separate visual language */
+.auren-shell {
+  background-color: #0d0e10;
+  color: #f3f1ec;
+  overflow-x: hidden;
+}
+
+.auren-hairline {
+  border-color: rgba(243, 241, 236, 0.14);
+}
