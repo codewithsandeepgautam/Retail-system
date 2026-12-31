@@ -44,7 +44,7 @@ Verified environment: Node.js `v22.18.0`, npm `11.5.2`, Windows PowerShell. A **
 
 ```bash
 npm ci
-cp .env.example .env.local
+cp .env.example .env
 ```
 
 Configure `.env.local`:
@@ -147,15 +147,6 @@ tests/{unit,integration,e2e}/  Vitest unit/integration & Playwright specs
 ## Verified local commands
 
 Results recorded on this machine (`Node v22.18.0`, `npm 11.5.2`):
-
-| Command | Status | Result |
-| --- | --- | --- |
-| `npm run typecheck` | Passed | Exit `0` (0 errors) |
-| `npm run test` | Passed | `4/4` test files, `16/16` unit tests passed |
-| `npm run lint` | Passed | Exit `0` (0 errors, 0 warnings) |
-| `npm run build` | Passed | Exit `0`, all 31 routes built (1 Sass `@import` deprecation warning for Tailwind v4 CSS import) |
-| `npm run test:integration` | Not yet run | Requires `TEST_MONGODB_URI` pointing to a MongoDB replica set (tests skip safely when unset) |
-| `npm run test:e2e` | Not yet run | Requires running app server (full lifecycle flow requires `E2E_ENABLE_SEEDED_FLOW=true` and seeded replica set) |
 
 ## Known gaps and next steps
 - Provide a disposable MongoDB Atlas or local Docker replica-set URI to execute `npm run seed`, `npm run test:integration` (including competing-approval and dispatch/cancel race tests), and the full seeded Playwright E2E lifecycle.
