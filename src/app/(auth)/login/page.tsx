@@ -123,14 +123,6 @@ function LoginForm() {
               </Button>
             </form>
           </div>
-
-          <p className="mt-4 text-center text-xs text-[#64748b]">
-            Demo accounts are configured per company via{" "}
-            <code className="rounded bg-[#eceff4] px-1 py-0.5 text-[11px] text-[#182233]">
-              npm run seed
-            </code>
-            . Switch roles by signing out and signing back in.
-          </p>
         </div>
       </main>
     </div>
