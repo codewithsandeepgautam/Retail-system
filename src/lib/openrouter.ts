@@ -67,7 +67,7 @@ export async function callOpenRouter(params: {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${params.config.apiKey}`,
-      "HTTP-Referer": process.env.AUTH_URL || "http://localhost:3000",
+      "HTTP-Referer": process.env.AUTH_URL || "https://retail-system-amber.vercel.app",
       "X-Title": "Stockora Operations Suite",
     },
     body: JSON.stringify({
