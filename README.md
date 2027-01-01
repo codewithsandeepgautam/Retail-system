@@ -2,10 +2,10 @@
 
 Multi-tenant B2B retail operations suite for suppliers managing warehouse stock, retail customer orders, and fulfillment. Stockora combines inventory tracking, transactional order workflows, analytics, and a read-only AI assistant inside one authenticated workspace, alongside a separate public premium audio brand page (**AUREN**).
 
-> **Verification status:** Core application code, REST APIs, UI pages, seed script, unit tests, lint, typecheck, and production build have been implemented and verified locally. Live MongoDB replica-set integration tests, seeded E2E flow, real OpenRouter streaming check, GitHub PRs, and Vercel deployment still require external credentials/infrastructure (listed under **Known gaps and next steps**).
+> **Verification status:** Core application code, REST APIs, UI pages, seed script, unit tests, lint, typecheck, and production build have been implemented and verified locally. Live MongoDB replica-set integration tests, seeded E2E flow, real OpenRouter streaming check, GitHub PRs, and Vercel deployment require external credentials/infrastructure (listed under **Known gaps and next steps**).
 
-- Live application: _Pending Vercel deployment_
-- Source repository: _Pending GitHub remote_
+- Live application: https://retail-system-amber.vercel.app/brand
+- Source repository: https://github.com/codewithsandeepgautam/Retail-system
 
 ## Implemented functionality
 - [x] Single credentials login (Auth.js v5 + bcryptjs) with DB re-validation on every protected request, company isolation, and centralized RBAC.
@@ -19,7 +19,7 @@ Multi-tenant B2B retail operations suite for suppliers managing warehouse stock,
 - [x] Seed script (`scripts/seed.ts`), Vitest unit tests (16/16 passing), replica-set integration test suite, Playwright smoke/lifecycle spec, and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
 - [ ] Run replica-set integration tests & seed script against a live MongoDB replica set.
 - [ ] Verify live OpenRouter streaming & tool calling with a real API key.
-- [ ] Publish feature branches/PRs, deploy to Vercel, and record demo video.
+- [ ] Publish feature branches/PRs, deploy to Vercel
 
 ## Technology
 
@@ -47,11 +47,11 @@ npm ci
 cp .env.example .env
 ```
 
-Configure `.env.local`:
+Configure `.env`:
 
 | Variable | Purpose |
 | --- | --- |
-| `MONGODB_URI` | MongoDB replica-set connection string |
+| `MONGODB_URI` | MongoDB connection string |
 | `AUTH_SECRET` | Strong private secret for Auth.js JWT signing |
 | `AUTH_URL` | Application URL (e.g. `http://localhost:3000`) |
 | `OPENROUTER_API_KEY` | Private OpenRouter API key (server-side only) |
@@ -78,16 +78,16 @@ npm run dev
 
 ### Demo accounts (created by `scripts/seed.ts`)
 
-Default demo password unless overridden via `DEMO_SEED_PASSWORD`: `StockoraDemo!2026`.
+Default demo password of all emails =  `StockoraDemo!2026`.
 
 | Company | Role | Email |
 | --- | --- | --- |
-| AUREN Audio Distribution | Admin | `admin@auren.demo` |
-| AUREN Audio Distribution | Sales | `sales@auren.demo` |
-| AUREN Audio Distribution | Warehouse | `warehouse@auren.demo` |
-| Kestrel Consumer Goods | Admin | `admin@kestrel.demo` |
-| Kestrel Consumer Goods | Sales | `sales@kestrel.demo` |
-| Kestrel Consumer Goods | Warehouse | `warehouse@kestrel.demo` |
+| AUREN Audio Distribution | Admin | `admin@auren.demo` | `StockoraDemo!2026`
+| AUREN Audio Distribution | Sales | `sales@auren.demo` | `StockoraDemo!2026`
+| AUREN Audio Distribution | Warehouse | `warehouse@auren.demo` | `StockoraDemo!2026`
+| Kestrel Consumer Goods | Admin | `admin@kestrel.demo` | `StockoraDemo!2026`
+| Kestrel Consumer Goods | Sales | `sales@kestrel.demo` | `StockoraDemo!2026`
+| Kestrel Consumer Goods | Warehouse | `warehouse@kestrel.demo` | `StockoraDemo!2026`
 
 ## Architecture
 
@@ -144,17 +144,3 @@ tests/{unit,integration,e2e}/  Vitest unit/integration & Playwright specs
   4. Loops sequentially (no `Promise.all`) over items sorted deterministically by `productId` using conditional `$expr` / `$inc` updates (`onHand - reserved >= qty` for reservation and manual stock reduction; `onHand >= qty && reserved >= qty` for dispatch; `reserved >= qty` for release).
   5. Writes append-only `stockMovements` and `orderEvents` and marks the idempotency record `COMPLETED` in the same transaction.
 
-## Verified local commands
-
-Results recorded on this machine (`Node v22.18.0`, `npm 11.5.2`):
-
-## Known gaps and next steps
-- Provide a disposable MongoDB Atlas or local Docker replica-set URI to execute `npm run seed`, `npm run test:integration` (including competing-approval and dispatch/cancel race tests), and the full seeded Playwright E2E lifecycle.
-- Configure `OPENROUTER_API_KEY` and verify live tool calling + streaming behavior end-to-end against the chosen `OPENROUTER_MODEL`.
-- Visually inspect rendered pages at `375px`, `768px`, and `1440px` once connected to a seeded database.
-- Next.js 16 prints a deprecation notice for `src/middleware.ts` (suggesting migration to `proxy.ts`); kept as `middleware.ts` for compatibility with NextAuth v5 beta — revisit after upgrading NextAuth.
-- Sass prints one deprecation warning on `@import "tailwindcss";` inside `src/styles/globals.scss` (harmless CSS import pass-through).
-- Optional React Native warehouse app and Shopify/WooCommerce integration were not attempted.
-- Create the 7 feature branches/PRs (`auth-multitenancy`, `inventory`, `order-workflow`, `suite-dashboard`, `brand-website`, `ai-assistant`, `testing-deployment`), push to GitHub, and deploy to Vercel upon owner approval.
-
-See [AI_WORKFLOW.md](./AI_WORKFLOW.md) for the development process and genuine errors caught/fixed during implementation.
