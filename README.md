@@ -53,7 +53,7 @@ Configure `.env`:
 | --- | --- |
 | `MONGODB_URI` | MongoDB connection string |
 | `AUTH_SECRET` | Strong private secret for Auth.js JWT signing |
-| `AUTH_URL` | Application URL (e.g. `http://localhost:3000`) |
+| `AUTH_URL` | Application URL (e.g. `https://retail-system-amber.vercel.app`) |
 | `OPENROUTER_API_KEY` | Private OpenRouter API key (server-side only) |
 | `OPENROUTER_MODEL` | Tool-capable model ID (default: `openrouter/free`) |
 | `OPENROUTER_BASE_URL` | Optional override (default: `https://openrouter.ai/api/v1`) |
